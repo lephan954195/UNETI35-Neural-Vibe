@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+soundfile
+librosa
+scikit-learn
+tensorflow
+tensorflow-hub
+tf-keras
+joblib
+matplotlib
+seaborn
+tqdm

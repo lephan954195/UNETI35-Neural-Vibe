@@ -1,0 +1,67 @@
+{
+  "classes": [
+    "clock_alarm",
+    "footsteps",
+    "glass_breaking",
+    "keyboard_typing",
+    "siren"
+  ],
+  "yamnet_url": "https://tfhub.dev/google/yamnet/1",
+  "sample_rate": 16000,
+  "embedding": "YAMNet v1 1024-D frame embeddings aggregated by mean and std (2048-D)",
+  "preprocessing": "soundfile float32; stereo-to-mono mean; polyphase resampling to 16000 Hz; clip to [-1,1] only if needed; pad to >=1 second; no per-file peak normalization",
+  "selected_augmentation_experiments": [
+    "E6",
+    "E8"
+  ],
+  "svm_params": {
+    "kernel": "poly",
+    "C": 100.0,
+    "gamma": "scale",
+    "class_weight": "balanced",
+    "probability": false,
+    "random_state": 42
+  },
+  "metrics_fold4": {
+    "experiment": "FINAL_MODEL",
+    "n_train_rows": 360,
+    "n_validation": 40,
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "labels": [
+      "clock_alarm",
+      "footsteps",
+      "glass_breaking",
+      "keyboard_typing",
+      "siren"
+    ],
+    "svm_params": {
+      "kernel": "rbf",
+      "C": 10.0,
+      "gamma": "scale",
+      "class_weight": "balanced",
+      "probability": false,
+      "random_state": 42
+    },
+    "validation_policy": "Fixed original WAVs in Fold 4; not used for model selection.",
+    "selected_experiment_ids": [
+      "E6",
+      "E8"
+    ],
+    "n_original_train": 120,
+    "n_augmented_train": 240,
+    "final_svm_params": {
+      "kernel": "poly",
+      "C": 100.0,
+      "gamma": "scale",
+      "class_weight": "balanced",
+      "probability": false,
+      "random_state": 42
+    },
+    "probability_note": "SVC probability estimates are indicative and may be poorly calibrated on a small dataset."
+  },
+  "warning": "Predictions are audio-class labels only, not real-world emergency confirmations."
+}
